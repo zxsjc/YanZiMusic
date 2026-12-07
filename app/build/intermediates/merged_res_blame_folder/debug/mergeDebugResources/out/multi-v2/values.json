@@ -4,14 +4,14 @@
             "outputFile": "com.yanzi.music.app-mergeDebugResources-2:/values/values.xml",
             "map": [
                 {
-                    "source": "D:\\YanZiMusic\\app\\src\\main\\res\\values\\styles.xml",
+                    "source": "E:\\Documents\\GitHub\\YanZiMusic\\app\\src\\main\\res\\values\\styles.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",
-                        "startOffsets": "55",
+                        "startOffsets": "57",
                         "endLines": "4",
                         "endColumns": "12",
-                        "endOffsets": "200"
+                        "endOffsets": "204"
                     },
                     "to": {
                         "startLines": "3",
@@ -23,8 +23,15 @@
                     }
                 },
                 {
-                    "source": "D:\\YanZiMusic\\app\\src\\main\\res\\values\\strings.xml",
+                    "source": "E:\\Documents\\GitHub\\YanZiMusic\\app\\src\\main\\res\\values\\strings.xml",
                     "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "57",
+                        "endColumns": "41",
+                        "endOffsets": "94"
+                    },
+                    "to": {
                         "startLines": "2",
                         "startColumns": "4",
                         "startOffsets": "55",
