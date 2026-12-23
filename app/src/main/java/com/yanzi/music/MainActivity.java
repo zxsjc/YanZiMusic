@@ -26,6 +26,8 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
@@ -136,6 +138,8 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // 沉浸式全屏：隐藏状态栏与导航栏，WebView 垂直铺满整屏
+        applyImmersiveFullscreen();
 
         FrameLayout root = new FrameLayout(this);
         root.setLayoutParams(new ViewGroup.LayoutParams(
@@ -522,6 +526,8 @@ public class MainActivity extends Activity {
         // 唤起时焦点会抖动，如果在这里结束会话，第一次按确认键就会白按。
         // 会话真正的结束点只有三个：返回键（closeImeFromKey）、连接确认断开（看门狗）、
         // 键盘已不在却又收到方向键/确认键（dispatchKeyEvent 里的放行判据）。
+        // 重新压住系统栏：下拉过状态栏或切换窗口返回后，部分 ROM 会重新显示系统栏。
+        applyImmersiveFullscreen();
         if (web != null) {
             web.requestFocus();
         }
@@ -1142,8 +1148,40 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        applyImmersiveFullscreen();
         // 刚下载完但因"允许安装应用"开关被拦下时，用户从设置页回来这里自动续装
         Updater.onResume(this);
+    }
+
+    /**
+     * 沉浸式全屏：隐藏系统状态栏与导航栏（兼容 Android 11+ 与旧版两套实现），
+     * 并让窗口内容延伸到系统栏区域，使 WebView 从屏幕最上边垂直铺到最下边。
+     */
+    private void applyImmersiveFullscreen() {
+        Window w = getWindow();
+        if (w == null) return;
+        w.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,
+                WindowManager.LayoutParams.FLAG_FULLSCREEN);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            w.setDecorFitsSystemWindows(false);
+            WindowInsetsController controller = w.getInsetsController();
+            if (controller != null) {
+                controller.hide(WindowInsets.Type.statusBars()
+                        | WindowInsets.Type.navigationBars()
+                        | WindowInsets.Type.captionBar());
+                controller.setSystemBarsBehavior(
+                        WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+            }
+        } else {
+            View decor = w.getDecorView();
+            decor.setSystemUiVisibility(
+                    View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                    | View.SYSTEM_UI_FLAG_FULLSCREEN
+                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                    | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+        }
     }
 
     @Override

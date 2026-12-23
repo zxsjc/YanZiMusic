@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 刘海屏 / 挖孔屏也允许内容铺到屏幕边缘，不留系统栏黑边 -->
+    <style name="AppTheme">
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+</resources>

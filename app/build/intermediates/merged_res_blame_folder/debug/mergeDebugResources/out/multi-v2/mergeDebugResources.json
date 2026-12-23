@@ -4,26 +4,26 @@
             "outputFile": "com.yanzi.music.app-debug-4:/values_values.arsc.flat",
             "map": [
                 {
-                    "source": "E:\\Documents\\GitHub\\YanZiMusic\\app\\src\\main\\res\\values\\styles.xml",
+                    "source": "D:\\yzyy\\app\\src\\main\\res\\values\\styles.xml",
                     "from": {
-                        "startLines": "2",
+                        "startLines": "3",
                         "startColumns": "4",
-                        "startOffsets": "57",
-                        "endLines": "4",
+                        "startOffsets": "100",
+                        "endLines": "7",
                         "endColumns": "12",
-                        "endOffsets": "204"
+                        "endOffsets": "366"
                     },
                     "to": {
                         "startLines": "3",
                         "startColumns": "4",
                         "startOffsets": "97",
-                        "endLines": "5",
+                        "endLines": "7",
                         "endColumns": "12",
-                        "endOffsets": "242"
+                        "endOffsets": "359"
                     }
                 },
                 {
-                    "source": "E:\\Documents\\GitHub\\YanZiMusic\\app\\src\\main\\res\\values\\strings.xml",
+                    "source": "D:\\yzyy\\app\\src\\main\\res\\values\\strings.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",
@@ -37,6 +37,30 @@
                         "startOffsets": "55",
                         "endColumns": "41",
                         "endOffsets": "92"
+                    }
+                }
+            ]
+        },
+        {
+            "outputFile": "com.yanzi.music.app-debug-4:/values-v27_values-v27.arsc.flat",
+            "map": [
+                {
+                    "source": "D:\\yzyy\\app\\src\\main\\res\\values-v27\\styles.xml",
+                    "from": {
+                        "startLines": "3",
+                        "startColumns": "4",
+                        "startOffsets": "100",
+                        "endLines": "5",
+                        "endColumns": "12",
+                        "endOffsets": "217"
+                    },
+                    "to": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "4",
+                        "endColumns": "12",
+                        "endOffsets": "170"
                     }
                 }
             ]

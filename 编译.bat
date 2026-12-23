@@ -2,9 +2,9 @@
 title APK 编译工具
 
 :: 1. 配置你的核心环境路径
-set "JAVA_HOME=C:\Java\jdk-17.0.2"
-set "ANDROID_HOME=C:\AndroidSDK"
-set "GRADLE_HOME=C:\Gradle\gradle-8.7"
+set "JAVA_HOME=d:\Java\jdk-17.0.2"
+set "ANDROID_HOME=d:\AndroidSDK"
+set "GRADLE_HOME=d:\Gradle\gradle-8.7"
 set "PATH=%JAVA_HOME%\bin;%GRADLE_HOME%\bin;%PATH%"
 
 :: 2. 强制指定绝对路径测试 Java
@@ -22,7 +22,7 @@ if %errorlevel% neq 0 goto error
 echo.
 echo [3/4] 正在配置 SDK...
 if not exist local.properties (
-    echo sdk.dir=C\:\\AndroidSDK> local.properties
+    echo sdk.dir=d\:\\AndroidSDK> local.properties
 )
 
 :: 5. 开始编译

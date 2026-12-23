@@ -349,12 +349,21 @@
             .p-list .li .ar { width: 60px; flex-basis: 60px; font-size: 11px; }
             .p-list .li .idx { width: 32px; flex-basis: 32px; }
         }
-        /* 极矮视口（手机横屏 / PC 小窗口）：固定单屏会把歌单压没，退回整页滚动。
-           电视模式由 body.tv / body.tv .p-list 的高优先级规则覆盖，不受影响。 */
+        /* 极矮视口（手机横屏 / PC 小窗口）：保持整页固定单屏、垂直铺满，不退回整页滚动。
+           通过压缩上下留白与歌词窗口，让播放控件与歌单都完整落在一屏内；
+           电视模式由 body.tv 的高优先级规则覆盖，不受影响。 */
         @media (max-height: 620px){
-            body { height: auto; min-height: 100vh; overflow: auto; }
-            .player-card { flex: 0 0 auto; }
-            .p-list { flex: 0 0 auto; min-height: 0; max-height: 260px; }
+            body:not(.tv) { padding-top: 6px; }
+            .topbar { margin-bottom: 6px; }
+            .topbar .cover { width: 40px; height: 40px; flex: 0 0 40px; }
+            .change-wrap { margin-bottom: 6px; }
+            .hint { display: none; }
+            .p-main { padding: 8px 12px; }
+            .p-pic { width: 64px; height: 64px; flex: 0 0 64px; }
+            .p-lrc { height: 97px; }   /* 4 × 24px 行盒 + 1px 上边框 */
+            .lrc-ctrl { padding: 2px 10px; }
+            .p-ctrl { padding: 0 12px 8px; }
+            .p-list { min-height: 0; }
         }
 
         /* ===== 焦点框线：非电视端（手机 APP + PC 网页）一律不显示；电视端只认 .tv-focus 类 ===== */
